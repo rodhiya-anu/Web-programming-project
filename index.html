@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lost & Found App</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Lost & Found Portal</h1>
+
+        {% if user %}
+            <p class="welcome">Welcome, {{user}} 👋</p>
+            <a href="/logout" class="btn logout">Logout</a>
+        {% endif %}
+    </header>
+
+
+    <div class="container">
+
+
+        <!-- LOGIN -->
+        {% if not user %}
+
+        <div class="card">
+
+            <h2>Login</h2>
+
+            <form action="/login" method="POST">
+
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+        </div>
+
+
+        <!-- REGISTER -->
+        <div class="card">
+
+            <h2>Register</h2>
+
+            <form action="/register" method="POST">
+
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- ADD ITEM -->
+        {% if user %}
+
+        <div class="card">
+
+            <h2>Add Lost / Found Item</h2>
+
+            <form action="/add" method="POST">
+
+                <input type="text" name="title" placeholder="Item Title" required>
+                <input type="text" name="description" placeholder="Description" required>
+
+                <select name="type">
+                    <option value="Lost">Lost</option>
+                    <option value="Found">Found</option>
+                </select>
+
+                <button type="submit">Add Item</button>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ITEMS -->
+    <div class="items">
+
+        <h2>All Posts</h2>
+
+        {% for item in items %}
+
+        <div class="item-card">
+
+            <h3>{{item.title}}</h3>
+            <p>{{item.description}}</p>
+
+            <span class="tag">{{item.item_type}}</span>
+
+            {% if item.user %}
+            <small>Posted by: {{item.user}}</small>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+
+</html>
